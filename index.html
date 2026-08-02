@@ -1,0 +1,342 @@
+<title>NOVA PAY — İptal ve İade Ekranı (Roleplay Prop)</title>
+<style>
+  :root{
+    --brand:#E11D2A;
+    --brand-deep:#B01019;
+    --brand-soft:#FDECEC;
+    --brand-soft-2:#FBDBDB;
+    --ink:#1C1517;
+    --ink-2:#5A4E50;
+    --ink-3:#8A7E80;
+    --screen:#FBF7F7;
+    --card:#FFFFFF;
+    --line:#F0E4E4;
+    --good:#1BA672;
+    /* page backdrop (theme-aware) */
+    --bg:#EDE6E6;
+    --bg-2:#F6EFEF;
+    --frame:#171013;
+    --frame-2:#2A2023;
+    --page-ink:#3B3234;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161012;
+      --bg-2:#231a1d;
+      --page-ink:#C9BEC0;
+    }
+  }
+  :root[data-theme="light"]{ --bg:#EDE6E6; --bg-2:#F6EFEF; --page-ink:#3B3234; }
+  :root[data-theme="dark"]{ --bg:#161012; --bg-2:#231a1d; --page-ink:#C9BEC0; }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(120% 90% at 50% -10%, var(--bg-2), var(--bg) 60%);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:22px;
+    padding:40px 16px;
+    color:var(--page-ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .prop-note{
+    display:flex;align-items:center;gap:10px;
+    font-size:12.5px;letter-spacing:.04em;
+    opacity:.75;text-align:center;
+  }
+  .prop-note b{color:var(--brand);font-weight:700}
+
+  /* ---------- Phone frame ---------- */
+  .phone{
+    position:relative;
+    width:390px;max-width:100%;
+    height:844px;max-height:calc(100vh - 120px);
+    background:linear-gradient(160deg,var(--frame-2),var(--frame));
+    border-radius:54px;
+    padding:13px;
+    box-shadow:
+      0 2px 4px rgba(0,0,0,.4),
+      0 30px 60px -20px rgba(140,10,20,.35),
+      0 40px 90px -30px rgba(0,0,0,.55),
+      inset 0 0 0 2px rgba(255,255,255,.05);
+  }
+  .phone::after{ /* side buttons */
+    content:"";position:absolute;left:-2px;top:170px;width:3px;height:64px;
+    background:var(--frame-2);border-radius:3px;
+    box-shadow:0 84px 0 var(--frame-2), 0 -104px 0 0 var(--frame-2);
+  }
+
+  .screen{
+    position:relative;
+    height:100%;
+    background:var(--screen);
+    border-radius:42px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+
+  /* notch */
+  .notch{
+    position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:132px;height:30px;background:var(--frame);
+    border-bottom-left-radius:18px;border-bottom-right-radius:18px;
+    z-index:40;
+  }
+
+  /* status bar */
+  .status{
+    position:relative;z-index:30;
+    height:52px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 26px 0 30px;
+    font-size:15px;font-weight:600;color:var(--ink);
+  }
+  .status .time{letter-spacing:.02em}
+  .status .icons{display:flex;align-items:center;gap:7px}
+  .status svg{display:block}
+
+  /* app header */
+  .appbar{
+    flex:0 0 auto;
+    display:flex;align-items:center;gap:12px;
+    padding:6px 20px 14px;
+    background:var(--screen);
+  }
+  .back{color:var(--ink-2);display:flex}
+  .brand{display:flex;align-items:center;gap:9px;margin-left:2px}
+  .logo{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(145deg,var(--brand),var(--brand-deep));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 10px -3px rgba(176,16,25,.6);
+  }
+  .logo svg{display:block}
+  .brand .name{font-weight:800;font-size:16px;letter-spacing:-.01em;color:var(--ink)}
+  .brand .name span{color:var(--brand)}
+  .appbar .kebab{margin-left:auto;color:var(--ink-3)}
+
+  /* scroll area */
+  .content{
+    flex:1 1 auto;overflow-y:auto;overflow-x:hidden;
+    padding:6px 20px 24px;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .content::-webkit-scrollbar{width:0}
+
+  .headline{margin:6px 0 2px;text-align:center}
+  .headline h1{
+    margin:0;font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.02em;
+    color:var(--brand-deep);text-wrap:balance;
+  }
+  .headline .rule{width:46px;height:4px;border-radius:4px;background:var(--brand);margin:12px auto 0}
+
+  .greet{color:var(--ink);font-size:15px;line-height:1.55}
+  .greet strong{font-weight:700}
+  .greet p{margin:0 0 8px}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px;
+    box-shadow:0 6px 18px -14px rgba(28,21,23,.5);
+  }
+  .card.soft{background:var(--brand-soft);border-color:var(--brand-soft-2);box-shadow:none}
+
+  .card-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+  .badge{
+    width:34px;height:34px;flex:0 0 auto;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--brand);color:#fff;
+  }
+  .badge.tri{background:transparent;color:var(--brand)}
+  .card-head h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:.04em;color:var(--brand-deep);text-transform:uppercase}
+
+  ul.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  ul.checks li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--ink-2)}
+  ul.checks li svg{flex:0 0 auto;margin-top:2px;color:var(--good)}
+
+  ul.warn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  ul.warn li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+  ul.warn li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--brand)}
+
+  .status-pill{
+    display:inline-flex;align-items:center;gap:7px;align-self:center;
+    background:#E8F7F0;color:#0E6E4A;
+    font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    padding:7px 13px;border-radius:999px;border:1px solid #CDEDDF;
+  }
+  .status-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(27,166,114,.2)}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .feature{padding:15px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}
+  .feature + .feature{border-left:1px solid var(--line)}
+  .feature .fi{width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center}
+  .feature h4{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--ink);text-transform:uppercase}
+  .feature p{margin:0;font-size:11px;line-height:1.35;color:var(--ink-3)}
+
+  .explain p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+
+  .meta{display:flex;flex-direction:column;gap:9px}
+  .meta .row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+  .meta .row .k{color:var(--ink-3)}
+  .meta .row .v{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+
+  /* sticky CTA */
+  .cta-wrap{
+    flex:0 0 auto;padding:14px 20px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, var(--screen) 72%, rgba(251,247,247,0));
+    border-top:1px solid var(--line);
+  }
+  .cta{
+    width:100%;border:0;cursor:pointer;
+    background:linear-gradient(145deg,var(--brand),var(--brand-deep));
+    color:#fff;font-size:16px;font-weight:800;letter-spacing:.02em;
+    padding:16px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    box-shadow:0 12px 24px -10px rgba(176,16,25,.7);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .cta:active{transform:translateY(1px) scale(.995);box-shadow:0 8px 16px -10px rgba(176,16,25,.7)}
+  .cta:focus-visible{outline:3px solid rgba(225,29,42,.4);outline-offset:2px}
+  .home-ind{width:132px;height:5px;border-radius:3px;background:var(--ink);opacity:.28;margin:2px auto 0}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="prop-note">
+  <b>KURGUSAL · OYUN İÇİ PROP</b> — NOVA PAY hayalî bir markadır. Roblox roleplay için tasarım örneğidir.
+</div>
+
+<div class="phone" role="img" aria-label="Telefon ekranında NOVA PAY iptal ve iade bildirimi">
+  <span class="notch"></span>
+  <div class="screen">
+
+    <!-- status bar -->
+    <div class="status">
+      <span class="time">9:41</span>
+      <span class="icons">
+        <!-- signal -->
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" color="#1C1517"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <!-- wifi -->
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" color="#1C1517"><path d="M8.5 2.2c2.7 0 5.2 1 7 2.8M8.5 5.6c1.8 0 3.4.7 4.6 1.9M8.5 9c.6 0 1.1.2 1.5.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M1.5 5c1.8-1.8 4.3-2.8 7-2.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.9 7.5C5.1 6.3 6.7 5.6 8.5 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <!-- battery -->
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none" color="#1C1517"><rect x="1" y="1" width="22" height="11" rx="3" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="2.5" y="2.5" width="16" height="8" rx="1.6" fill="currentColor"/><rect x="24" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+
+    <!-- app bar -->
+    <div class="appbar">
+      <span class="back">
+        <svg width="11" height="18" viewBox="0 0 11 18" fill="none"><path d="M9 1 2 9l7 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand">
+        <span class="logo">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 12V4l10 8V4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="name">NOVA<span>PAY</span></span>
+      </span>
+      <span class="kebab">
+        <svg width="4" height="18" viewBox="0 0 4 18" fill="currentColor"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="9" r="2"/><circle cx="2" cy="16" r="2"/></svg>
+      </span>
+    </div>
+
+    <!-- scrollable content -->
+    <div class="content">
+
+      <div class="headline">
+        <h1>İPTAL VE İADE İŞLEMİ</h1>
+        <div class="rule"></div>
+      </div>
+
+      <span class="status-pill"><span class="dot"></span> İade talebiniz alındı · İşleniyor</span>
+
+      <div class="greet">
+        <p><strong>Merhaba Deniz,</strong></p>
+        <p>Yaptığınız işlemle ilgili iptal/iade talebiniz başarıyla oluşturuldu. İadeniz ödeme yönteminize otomatik olarak yansıtılacaktır.</p>
+      </div>
+
+      <div class="card meta">
+        <div class="row"><span class="k">İşlem no</span><span class="v">#NP-4827193</span></div>
+        <div class="row"><span class="k">Tarih</span><span class="v">02.08.2026 · 09:41</span></div>
+        <div class="row"><span class="k">İade tutarı</span><span class="v">₺249,90</span></div>
+        <div class="row"><span class="k">Geri dönüş süresi</span><span class="v">1–3 iş günü</span></div>
+      </div>
+
+      <div class="card soft">
+        <div class="card-head">
+          <span class="badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2"/><rect x="11" y="10" width="2" height="7" rx="1" fill="#fff"/><circle cx="12" cy="7" r="1.4" fill="#fff"/></svg>
+          </span>
+          <h3>Neden bu bildirimi aldım?</h3>
+        </div>
+        <ul class="checks">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Yapmış olduğunuz işlem için iptal talebi oluşturuldu.</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> İade süreciniz başlatıldı.</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Bu bildirim yalnızca hesabınıza özel üretildi.</li>
+        </ul>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 8.4 8 11 4.6-2.6 8-6 8-11V5l-8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h4>Güvenli İşlem</h4>
+          <p>Talep yalnızca ilgili işlem için geçerlidir.</p>
+        </div>
+        <div class="feature">
+          <span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h4>Hızlı Onay</h4>
+          <p>İşlem birkaç dakika içinde tamamlanır.</p>
+        </div>
+        <div class="feature">
+          <span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h4>Kişiye Özel</h4>
+          <p>Bildirim üçüncü kişilerle paylaşılmamalıdır.</p>
+        </div>
+      </div>
+
+      <div class="card explain">
+        <div class="card-head">
+          <span class="badge">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="#fff" stroke-width="1.9"/><rect x="9" y="2.5" width="6" height="3.4" rx="1.4" fill="#fff"/><path d="M8.5 11h7M8.5 15h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Neden iptal ve iade alındı?</h3>
+        </div>
+        <p>Bu işlem, ödeme iptali veya ücret iadesi talebinizin güvenli şekilde tamamlanabilmesi amacıyla oluşturulmuştur. Talep yalnızca ilgili işlem için geçerlidir ve hesabınıza özeldir.</p>
+      </div>
+
+      <div class="card soft">
+        <div class="card-head">
+          <span class="badge tri">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3 1.5 21h21L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="11" y="9" width="2" height="6" rx="1" fill="currentColor"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor"/></svg>
+          </span>
+          <h3>Önemli</h3>
+        </div>
+        <ul class="warn">
+          <li>Bu bildirim yalnızca iptal ve iade işlemleri için oluşturulmuştur.</li>
+          <li>Belirli süre sonunda otomatik olarak arşivlenir.</li>
+          <li>Herhangi bir işlem başlatmadıysanız bu bildirimi dikkate almayabilir veya müşteri iletişim merkezimizle iletişime geçebilirsiniz.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- sticky CTA -->
+    <div class="cta-wrap">
+      <button class="cta" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h13m0 0-5-5m5 5-5 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 4v16" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".5"/></svg>
+        İADE DURUMUNU GÖR
+      </button>
+      <div class="home-ind"></div>
+    </div>
+
+  </div>
+</div>
