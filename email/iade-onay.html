@@ -1,0 +1,120 @@
+<!--
+  İADE ONAY E-POSTASI — meşru işlem (transactional) şablonu
+  Placeholder'ları kendi bilgilerinle değiştir: {{...}}
+  Test için: Mailtrap / MailHog gibi bir "sandbox" SMTP kullan (aşağıdaki nota bak).
+-->
+<div style="margin:0;padding:0;background:#f2eeee;">
+  <!-- ön izleme metni (gelen kutusunda konu yanında görünür) -->
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+    İade talebiniz alındı. Tutar ödeme yönteminize otomatik olarak iade edilecektir.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2eeee;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0"
+               style="width:600px;max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;">
+
+          <!-- MARKA BAŞLIĞI -->
+          <tr>
+            <td style="background:#c42b2b;padding:22px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="color:#ffffff;font-size:20px;font-weight:bold;letter-spacing:.3px;">
+                    {{MARKA_ADI}}
+                  </td>
+                  <td align="right" style="color:#ffffff;font-size:13px;opacity:.9;">
+                    İşlem No: {{ISLEM_NO}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- BAŞLIK -->
+          <tr>
+            <td style="padding:32px 28px 8px;text-align:center;">
+              <div style="font-size:23px;font-weight:bold;color:#c42b2b;">İade Talebiniz Alındı</div>
+              <div style="width:52px;height:3px;background:#c42b2b;margin:14px auto 0;border-radius:3px;"></div>
+            </td>
+          </tr>
+
+          <!-- METİN -->
+          <tr>
+            <td style="padding:8px 28px 4px;color:#333333;font-size:15px;line-height:1.6;">
+              <p style="margin:0 0 12px;">Merhaba {{MUSTERI_ADI}},</p>
+              <p style="margin:0 0 12px;">
+                {{SIPARIS_NO}} numaralı siparişinizle ilgili iptal/iade talebiniz başarıyla
+                oluşturulmuştur. Aşağıda işlemin özetini bulabilirsiniz.
+              </p>
+            </td>
+          </tr>
+
+          <!-- ÖZET KUTUSU -->
+          <tr>
+            <td style="padding:8px 28px 4px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                     style="background:#fbf5f5;border:1px solid #f0e0e0;border-radius:10px;">
+                <tr>
+                  <td style="padding:14px 18px;color:#888;font-size:14px;">Sipariş no</td>
+                  <td style="padding:14px 18px;color:#222;font-size:14px;font-weight:bold;text-align:right;">{{SIPARIS_NO}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:0 18px 14px;color:#888;font-size:14px;">İade tutarı</td>
+                  <td style="padding:0 18px 14px;color:#222;font-size:14px;font-weight:bold;text-align:right;">{{IADE_TUTARI}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:0 18px 14px;color:#888;font-size:14px;">Ödeme yöntemi</td>
+                  <td style="padding:0 18px 14px;color:#222;font-size:14px;font-weight:bold;text-align:right;">{{ODEME_YONTEMI}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:0 18px 16px;color:#888;font-size:14px;">Tahmini süre</td>
+                  <td style="padding:0 18px 16px;color:#222;font-size:14px;font-weight:bold;text-align:right;">1–3 iş günü</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- DÜRÜST AÇIKLAMA (aksiyon istemeyen) -->
+          <tr>
+            <td style="padding:18px 28px 4px;color:#444;font-size:14px;line-height:1.6;">
+              <p style="margin:0 0 12px;">
+                <strong>Ne yapmanız gerekiyor?</strong> Herhangi bir işlem yapmanıza gerek yoktur.
+                İade tutarı, yukarıdaki ödeme yöntemine otomatik olarak yansıtılacaktır. Banka/kart
+                işlem sürelerine göre hesabınıza geçişi birkaç gün sürebilir.
+              </p>
+              <p style="margin:0 0 12px;">
+                Bu talebi siz oluşturmadıysanız veya bir hata olduğunu düşünüyorsanız,
+                <a href="{{DESTEK_LINK}}" style="color:#c42b2b;text-decoration:underline;">müşteri hizmetlerimiz</a>
+                ile iletişime geçebilirsiniz.
+              </p>
+            </td>
+          </tr>
+
+          <!-- DESTEK BUTONU -->
+          <tr>
+            <td align="center" style="padding:12px 28px 28px;">
+              <a href="{{DESTEK_LINK}}"
+                 style="display:inline-block;background:#c42b2b;color:#ffffff;font-size:15px;font-weight:bold;
+                        text-decoration:none;padding:14px 34px;border-radius:10px;">
+                Sipariş Detayını Görüntüle
+              </a>
+            </td>
+          </tr>
+
+          <!-- ALT BİLGİ -->
+          <tr>
+            <td style="background:#f7f2f2;padding:20px 28px;color:#999;font-size:12px;line-height:1.6;text-align:center;">
+              {{MARKA_ADI}} · {{SIRKET_ADRESI}}<br>
+              Destek: <a href="mailto:{{DESTEK_EPOSTA}}" style="color:#999;">{{DESTEK_EPOSTA}}</a> · {{DESTEK_TELEFON}}<br>
+              Bu e-posta {{SIPARIS_NO}} numaralı işleminizle ilgili gönderilen bir işlem bildirimidir.
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</div>
